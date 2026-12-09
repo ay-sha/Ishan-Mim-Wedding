@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ishan & Mim – Wedding Reception</title>
+<meta name="claude:search" content="An elegant, minimalist online wedding reception invitation for Ishan Ahmed and Mim Akter on 19 December 2026. Guests tap a monogram seal to open the card, then see a live countdown, the venue map link and an add-to-calendar button. Muted sage and brass colours with script and serif type, like a digital wedding card or e-invite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEEE8;--card:#F7F7F3;--ink:#2F3A33;--soft:#6B746C;--brass:#9C8459;--line:#CDD2C7;color-scheme:light;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B211D;--card:#232A25;--ink:#E4E6DF;--soft:#A3AA9F;--brass:#C2A874;--line:#3A433C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B211D;--card:#232A25;--ink:#E4E6DF;--soft:#A3AA9F;--brass:#C2A874;--line:#3A433C;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-size:19px;line-height:1.6;display:grid;place-items:center;padding:24px 16px}
+.card{position:relative;width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);padding:56px 32px 44px;text-align:center;outline:1px solid var(--line);outline-offset:-10px}
+.seal{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);z-index:2;transition:opacity .8s ease,visibility .8s}
+.seal button{all:unset;cursor:pointer;display:grid;place-items:center;gap:18px;color:var(--soft);font-style:italic}
+.seal .mono{width:112px;height:112px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;font-family:"Pinyon Script",cursive;font-size:44px;color:var(--brass)}
+.seal button:focus-visible .mono{outline:2px solid var(--brass);outline-offset:4px}
+.open .seal{opacity:0;visibility:hidden}
+.inner>*{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.open .inner>*{opacity:1;transform:none}
+.open .inner>*:nth-child(2){transition-delay:.3s}.open .inner>*:nth-child(3){transition-delay:.5s}.open .inner>*:nth-child(n+4){transition-delay:.7s}
+.lead{color:var(--soft);font-style:italic}
+h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(46px,13vw,60px);line-height:1.15;color:var(--ink);margin:18px 0 6px}
+h1 span{display:block;font-size:.5em;color:var(--brass);margin:2px 0}
+.full{font-size:15px;letter-spacing:.06em;color:var(--soft)}
+.rule{width:56px;height:1px;background:var(--brass);margin:30px auto}
+.date{display:flex;align-items:center;justify-content:center;gap:14px;font-family:Jost,"Helvetica Neue",Arial,sans-serif;color:var(--soft)}
+.side{width:92px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.mid{display:grid;gap:4px;font-size:13px;letter-spacing:.14em}
+.mid span:first-child{text-transform:uppercase}
+.mid b{font-weight:300;font-size:50px;line-height:1.05;color:var(--ink);border-left:1.5px solid var(--brass);border-right:1.5px solid var(--brass);padding:0 18px}
+.count{display:flex;justify-content:center;gap:22px;margin:26px 0 4px}
+.count div{min-width:48px}
+.count b{display:block;font-weight:500;font-size:30px;line-height:1}
+.count small{font-size:14px;color:var(--soft)}
+blockquote{font-style:italic;font-size:18px;color:var(--soft);max-width:34ch;margin:0 auto}
+cite{display:block;font-style:normal;font-size:14px;margin-top:8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.actions a{color:var(--ink);text-decoration:none;border:1px solid var(--brass);padding:9px 20px;font-size:17px;transition:background .3s,color .3s}
+.actions a:hover,.actions a:focus-visible{background:var(--brass);color:var(--card);outline:none}
+.foot{margin-top:28px;font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="seal"><button id="openBtn" aria-label="Open the invitation"><span class="mono">I&amp;M</span>Tap to open</button></div>
+  <div class="inner">
+    <p class="lead">Together with their families, you are warmly invited to the wedding reception of</p>
+    <h1>Ishan<span>&amp;</span>Mim</h1>
+    <p class="full">Ishan Ahmed &amp; Mim Akter</p>
+    <div>
+      <div class="rule"></div>
+      <div class="date"><span class="side">Saturday</span><div class="mid"><span>December</span><b>19</b><span>2026</span></div><span class="side">At 12:00 PM</span></div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="rule"></div>
+      <blockquote>“And among His signs is that He created for you mates from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”<cite>Qur’an 30:21 (Sahih International)</cite></blockquote>
+      <div class="actions">
+        <a href="https://maps.app.goo.gl/mzbSAM5xTnVaB3D2A" target="_blank" rel="noopener">View location</a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ishan%20%26%20Mim%20%E2%80%93%20Wedding%20Reception&dates=20261219T060000Z/20261219T100000Z&location=https%3A%2F%2Fmaps.app.goo.gl%2FmzbSAM5xTnVaB3D2A" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+      <p class="foot">Your presence is the greatest gift.<br>RSVP: +880 1743-839463</p>
+    </div>
+  </div>
+</main>
+<script>
+const card=document.getElementById('card');
+document.getElementById('openBtn').addEventListener('click',()=>card.classList.add('open'));
+const target=new Date('2026-12-19T12:00:00+06:00').getTime(),el=document.getElementById('count');
+function tick(){let d=target-Date.now();
+ if(d<=0){el.innerHTML='<p class="lead">Today is the day</p>';return}
+ const u=[['days',864e5],['hours',36e5],['minutes',6e4],['seconds',1e3]];
+ el.innerHTML=u.map(([n,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return`<div><b>${v}</b><small>${n}</small></div>`}).join('');}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
