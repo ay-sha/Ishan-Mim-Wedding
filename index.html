@@ -8,11 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ECEEE8;--card:#F7F7F3;--ink:#2F3A33;--soft:#6B746C;--brass:#9C8459;--line:#CDD2C7;color-scheme:light;
+:root{--bg:#1B211D;--card:#232A25;--ink:#E4E6DF;--soft:#A3AA9F;--brass:#C2A874;--line:#3A433C;color-scheme:dark;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B211D;--card:#232A25;--ink:#E4E6DF;--soft:#A3AA9F;--brass:#C2A874;--line:#3A433C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1B211D;--card:#232A25;--ink:#E4E6DF;--soft:#A3AA9F;--brass:#C2A874;--line:#3A433C;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-size:19px;line-height:1.6;display:grid;place-items:center;padding:24px 16px}
@@ -46,26 +45,50 @@ cite{display:block;font-style:normal;font-size:14px;margin-top:8px}
 .actions a:hover,.actions a:focus-visible{background:var(--brass);color:var(--card);outline:none}
 .foot{margin-top:28px;font-size:15px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.way{max-width:300px;margin:26px auto 0;text-align:center}
+.way .wayt{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);padding:6px 4px}
+.steps{list-style:none;padding:0;margin:16px auto 0;max-width:300px;text-align:left}
+.steps li{position:relative;padding:0 0 22px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+.steps li:last-child::before{background:none;border:1px solid var(--brass)}
+.steps li::after{content:"";position:absolute;left:4px;top:21px;bottom:-1px;width:1px;background:var(--brass);opacity:.55}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:19px;line-height:1.35;font-weight:500}
+.steps i{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.lang{position:absolute;top:18px;right:22px;z-index:3;display:flex;gap:4px;font-size:14px}
+.lang button{all:unset;cursor:pointer;padding:2px 8px;color:var(--soft);border-bottom:1px solid transparent;font-family:"Noto Serif Bengali","Cormorant Garamond",serif;line-height:1.5}
+.lang button[aria-pressed="true"]{color:var(--brass);border-color:var(--brass)}
+.lang button:focus-visible{outline:1px solid var(--brass);outline-offset:2px}
+html[lang="bn"] *{font-style:normal!important}
+html[lang="bn"] body{font-family:"Noto Serif Bengali","Cormorant Garamond",serif;font-size:17px;line-height:1.75}
+html[lang="bn"] h1{font-family:"Noto Serif Bengali",serif;font-weight:500;font-size:clamp(34px,10vw,44px);line-height:1.35}
+html[lang="bn"] h1 span{font-size:.55em}
+html[lang="bn"] .date{font-family:"Noto Serif Bengali",serif}
+html[lang="bn"] .side,html[lang="bn"] .mid,html[lang="bn"] .full,html[lang="bn"] .way .wayt{letter-spacing:0}
+html[lang="bn"] blockquote{font-size:16px}
 </style>
 </head>
 <body>
 <main class="card" id="card">
-  <div class="seal"><button id="openBtn" aria-label="Open the invitation"><span class="mono">I&amp;M</span>Tap to open</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="bn" aria-pressed="false">বাংলা</button></div>
+  <div class="seal"><button id="openBtn" aria-label="Open the invitation"><span class="mono">I&amp;M</span><span data-bn="খুলতে ট্যাপ করুন">Tap to open</span></button></div>
   <div class="inner">
-    <p class="lead">Together with their families, you are warmly invited to the wedding reception of</p>
-    <h1>Ishan<span>&amp;</span>Mim</h1>
-    <p class="full">Ishan Ahmad &amp; Mim Akter</p>
+    <p class="lead" data-bn="দুই পরিবারের সম্মিলিত আনন্দে, আপনাদের জানাই আন্তরিক আমন্ত্রণ।">Together with their families, you are warmly invited to the wedding reception of</p>
+    <h1 data-bn="ইসান<span>&amp;</span>মিম">Ishan<span>&amp;</span>Mim</h1>
+    <p class="full" data-bn="ইসান আহমাদ &amp; মিম আক্তার">Ishan Ahmad &amp; Mim Akter</p>
     <div>
       <div class="rule"></div>
-      <div class="date"><span class="side">Saturday</span><div class="mid"><span>December</span><b>19</b><span>2026</span></div><span class="side">At 12:00 PM</span></div>
+      <div class="date"><span class="side" data-bn="শনিবার">Saturday</span><div class="mid"><span data-bn="ডিসেম্বর">December</span><b data-bn="১৯">19</b><span data-bn="২০২৬">2026</span></div><span class="side" data-bn="দুপুর ১২:০০ টা">At 12:00 PM</span></div>
       <div class="count" id="count" aria-live="polite"></div>
       <div class="rule"></div>
-      <blockquote>“And among His signs is that He created for you mates from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”<cite>Qur’an 30:21 (Sahih International)</cite></blockquote>
+      <blockquote data-bn="“আর তাঁর নিদর্শনসমূহের মধ্যে রয়েছে—তিনি তোমাদের মধ্য থেকেই তোমাদের জন্য সঙ্গিনী সৃষ্টি করেছেন, যাতে তোমরা তাদের কাছে শান্তি পাও; এবং তোমাদের মধ্যে সৃষ্টি করেছেন ভালোবাসা ও দয়া।”<cite>সূরা আর-রূম ৩০:২১</cite>">“And among His signs is that He created for you mates from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”<cite>Qur’an 30:21 (Sahih International)</cite></blockquote>
       <div class="actions">
-        <a href="https://maps.app.goo.gl/mzbSAM5xTnVaB3D2A" target="_blank" rel="noopener">View location</a>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ishan%20%26%20Mim%20%E2%80%93%20Wedding%20Reception&dates=20261219T060000Z/20261219T100000Z&location=https%3A%2F%2Fmaps.app.goo.gl%2FmzbSAM5xTnVaB3D2A" target="_blank" rel="noopener">Add to calendar</a>
+        <a href="https://maps.app.goo.gl/mzbSAM5xTnVaB3D2A" target="_blank" rel="noopener" data-bn="লোকেশন দেখুন">View location</a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ishan%20%26%20Mim%20%E2%80%93%20Wedding%20Reception&dates=20261219T060000Z/20261219T100000Z&location=https%3A%2F%2Fmaps.app.goo.gl%2FmzbSAM5xTnVaB3D2A" target="_blank" rel="noopener" data-bn="ক্যালেন্ডারে যোগ করুন">Add to calendar</a>
       </div>
-      <p class="foot">Your presence is the greatest gift.<br>RSVP: +880 1743-839463</p>
+      <div class="way"><h2 class="wayt" data-bn="পথের নির্দেশনা">Find Your Way</h2><ol class="steps"><li><b data-bn="গুলিস্তান / যাত্রাবাড়ী / পোস্তগোলা">Gulistan / Jatrabari / Postogola</b><i data-bn="ভাঙা / ফরিদপুর / যশোর / খুলনা / বরিশালগামী বাসে">Bus towards Bhanga, Faridpur, Jashore, Khulna or Barishal</i></li><li><b data-bn="মালিগ্রাম বাস স্ট্যান্ড">Maligram Bus Stand</b><i data-bn="অটো">Auto</i></li><li><b data-bn="ফুলতলা বাজার">Fultola Bazar</b></li></ol></div>
+      <p class="foot" data-bn="আপনার উপস্থিতিই আমাদের সবচেয়ে বড় উপহার।<br>আরএসভিপি: +880 1743-839463">Your presence is the greatest gift.<br>RSVP: +880 1743-839463</p>
     </div>
   </div>
 </main>
@@ -73,11 +96,24 @@ cite{display:block;font-style:normal;font-size:14px;margin-top:8px}
 const card=document.getElementById('card');
 document.getElementById('openBtn').addEventListener('click',()=>card.classList.add('open'));
 const target=new Date('2026-12-19T12:00:00+06:00').getTime(),el=document.getElementById('count');
+let lang='en';
+const els=[...document.querySelectorAll('[data-bn]')];
+els.forEach(e=>e.dataset.en=e.innerHTML);
+const bnNum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const units={en:['days','hours','minutes','seconds'],bn:['দিন','ঘণ্টা','মিনিট','সেকেন্ড']};
 function tick(){let d=target-Date.now();
- if(d<=0){el.innerHTML='<p class="lead">Today is the day</p>';return}
- const u=[['days',864e5],['hours',36e5],['minutes',6e4],['seconds',1e3]];
- el.innerHTML=u.map(([n,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return`<div><b>${v}</b><small>${n}</small></div>`}).join('');}
+ if(d<=0){el.innerHTML='<p class="lead">'+(lang==='bn'?'আজই সেই শুভ দিন':'Today is the day')+'</p>';return}
+ const u=[864e5,36e5,6e4,1e3];
+ el.innerHTML=u.map((ms,k)=>{const v=Math.floor(d/ms);d-=v*ms;return`<div><b>${lang==='bn'?bnNum(v):v}</b><small>${units[lang][k]}</small></div>`}).join('');}
+function setLang(l){lang=l;document.documentElement.lang=l;
+ els.forEach(e=>{e.innerHTML=l==='bn'?e.dataset.bn:e.dataset.en});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{localStorage.setItem('lang',l)}catch(e){}
+ tick();}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
 tick();setInterval(tick,1000);
+if(saved==='bn')setLang('bn');
 </script>
 </body>
 </html>
